@@ -7,7 +7,9 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
+import java.io.File;
 import java.time.Duration;
+import java.util.UUID;
 
 public abstract class BaseTest {
     protected WebDriver driver;
@@ -16,9 +18,12 @@ public abstract class BaseTest {
 
     @BeforeEach
     void setUp() {
+        String profileDir = System.getProperty("java.io.tmpdir") + File.separator + "chrome-" + UUID.randomUUID();
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage",
-                "--disable-gpu", "--window-size=1366,900");
+                "--disable-gpu", "--window-size=1366,900", "--disable-extensions",
+                "--disable-crash-reporter", "--remote-allow-origins=*",
+                "--user-data-dir=" + profileDir);
         driver = new ChromeDriver(options);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
     }
